@@ -1,503 +1,965 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#F6F7FB" />
-  <title>Catchzy — Learn, Debug &amp; Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catchzy — Learn • Code • Debug • Compete</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F7FB; --dot: rgba(109, 74, 255, 0.085); --surface: #FFFFFF; --surface-2: #F3F0FF; --surface-3: #E6E0FB;
-      --border: #E5E0F5; --border-strong: #D0C7EE; --text: #15122B; --text-2: #363056; --muted: #6A6388;
-      --accent: #6D4AFF; --accent-2: #8B6BFF; --accent-soft: #EFEAFF; --accent-lip: #5032C9;
-      --green: #10B981; --green-soft: #ECFDF5; --green-lip: #047857;
-      --amber: #F59E0B; --amber-soft: #FFFBEB; --amber-lip: #B45309;
-      --red: #EF4444; --red-soft: #FEF2F2; --red-lip: #B91C1C;
-      --sky: #0284C7; --sky-soft: #F0F9FF; --locked: #94A3B8; --locked-soft: #F1F5F9;
-      --code-bg: #111022; --code-head: #1C1A34; --code-text: #F1EEFF;
-      --shadow-sm: 0 2px 8px rgba(76, 48, 179, 0.06);
-      --shadow: 0 1px 2px rgba(21, 18, 43, 0.04), 0 8px 24px rgba(109, 74, 255, 0.07);
-      --shadow-lg: 0 24px 56px rgba(21, 18, 43, 0.22);
-      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg: #0e0b16;
+      --bg-elevated: #161124;
+      --card: #1d1730;
+      --card-hover: #241c3b;
+      --border: rgba(167, 139, 250, 0.16);
+      --text: #f5f3ff;
+      --text-muted: #a99ec9;
+      --primary: #8b5cf6;
+      --primary-2: #a78bfa;
+      --primary-soft: rgba(139, 92, 246, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --locked: #4b4363;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --sidebar-w: 248px;
     }
-    [data-theme="dark"] {
-      --bg: #121426; --dot: rgba(139, 107, 255, 0.11); --surface: #1C1F38; --surface-2: #242847; --surface-3: #2E335A;
-      --border: #2E335A; --border-strong: #41487A; --text: #F6F4FF; --text-2: #DDD8F5; --muted: #9A93BE;
-      --accent: #8B6BFF; --accent-2: #A78BFA; --accent-soft: rgba(139, 107, 255, 0.18); --accent-lip: #5534D4;
-      --green: #10B981; --green-soft: rgba(16, 185, 129, 0.16); --amber: #FBBF24; --amber-soft: rgba(251, 191, 36, 0.16);
-      --red: #F87171; --red-soft: rgba(248, 113, 113, 0.16); --sky: #38BDF8; --sky-soft: rgba(56, 189, 248, 0.14);
-      --locked: #64748B; --locked-soft: #1E223A; --code-bg: #090A14; --code-head: #131628; --code-text: #F1EEFF;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28); --shadow: 0 2px 6px rgba(0, 0, 0, 0.26), 0 10px 26px rgba(0, 0, 0, 0.3);
-      --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.6);
+
+    [data-theme="light"] {
+      --bg: #f5f2ff;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f3eeff;
+      --border: rgba(109, 40, 217, 0.14);
+      --text: #1e1633;
+      --text-muted: #655886;
+      --primary: #7c3aed;
+      --primary-2: #8b5cf6;
+      --primary-soft: rgba(124, 58, 237, 0.1);
+      --locked: #cbd5e1;
+      --shadow: 0 8px 24px rgba(76, 29, 149, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      min-height: 100vh; background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px); background-size: 24px 24px;
-      color: var(--text); font-family: var(--font-sans); line-height: 1.55; overflow-x: hidden;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.25s, color 0.25s;
+      overflow-x: hidden;
     }
-    button, input, select, textarea { font-family: inherit; }
-    button { color: inherit; background: none; border: none; cursor: pointer; touch-action: manipulation; }
-    .hidden { display: none !important; pointer-events: none !important; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-    .ic { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    .ic-sm { width: 15px; height: 15px; }
-    .shell { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 14px 112px; display: flex; flex-direction: column; gap: 14px; }
-    .top-bar {
-      position: sticky; top: 0; z-index: 40; margin: 0 -14px; padding: 9px 14px;
-      background: var(--bg); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+
+    /* Layout */
+    .app { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
     }
-    .brand-group { display: flex; align-items: center; gap: 8px; }
-    .brand-mark { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 900; font-size: 0.78rem; box-shadow: 0 3px 0 var(--accent-lip); }
-    .lang-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border-strong); font-weight: 800; font-size: 0.8rem; }
-    .lang-badge-dot { width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 900; color: #fff; }
-    .top-right { display: flex; align-items: center; gap: 6px; }
-    .hud-pill, .streak-pill { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 9px; border-radius: 11px; font-size: 0.8rem; font-weight: 900; }
-    .hud-pill { background: var(--surface); border: 1px solid var(--border); color: var(--accent); }
-    .streak-pill { background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.48); color: var(--amber); }
-    .icon-btn { width: 36px; height: 36px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--surface); border-top: 1px solid var(--border); padding: 6px 8px; display: flex; justify-content: center; }
-    .bottom-nav-inner { width: 100%; max-width: 580px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .nav-tab { min-height: 48px; border-radius: 12px; font-size: 0.7rem; font-weight: 800; color: var(--muted); }
-    .nav-tab.active { color: var(--accent); background: var(--accent-soft); }
-    .ai-fab { position: fixed; right: 16px; bottom: 84px; z-index: 48; height: 44px; padding: 0 15px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 900; font-size: 0.82rem; box-shadow: 0 8px 22px rgba(109, 74, 255, 0.35); }
-    .view-stack { display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
-    .btn-3d { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 12px; font-weight: 800; font-size: 0.84rem; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 3px 0 var(--border-strong); }
-    .btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--accent-lip); box-shadow: 0 3px 0 var(--accent-lip); color: #fff; }
-    .btn-green { background: var(--green); border-color: var(--green-lip); box-shadow: 0 3px 0 var(--green-lip); color: #fff; }
-    .btn-sm { min-height: 34px; padding: 0 11px; font-size: 0.78rem; }
-    .badge { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); }
-    .badge-green { background: var(--green-soft); color: var(--green); }
-    .badge-red { background: var(--red-soft); color: var(--red); }
-    .section-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .section-h { font-size: 0.98rem; font-weight: 900; }
-    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip { padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-lip); }
-    .home-hero { border-radius: 22px; padding: 20px; color: #fff; background: linear-gradient(135deg, #5B35E5 0%, #6D4AFF 55%, #8B6BFF 100%); display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 700px) { .home-hero { grid-template-columns: 1.5fr 1fr; align-items: center; } }
-    .hero-title { font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
-    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .btn-white { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 12px; background: #fff; color: #4F31D6; font-weight: 800; font-size: 0.82rem; }
-    .btn-glass { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); font-weight: 700; font-size: 0.82rem; }
-    .hero-goal { background: rgba(255,255,255,0.15); border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; }
-    .ring-txt { font-weight: 900; font-size: 1.25rem; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 700px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
-    .kpi-val { font-size: 1.15rem; font-weight: 900; }
-    .kpi-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
-    .umap-list { display: flex; flex-direction: column; gap: 8px; }
-    .rm-card { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 14px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .rm-card.done { border-left-color: var(--green); background: var(--green-soft); }
-    .rm-card.locked { opacity: 0.72; border-left-color: var(--locked); }
-    .analogy-box { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 12px; padding: 11px 13px; font-size: 0.84rem; color: var(--text-2); }
-    .ba-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 640px) { .ba-grid { grid-template-columns: 1fr 1fr; } }
-    .code-box { background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: 13px; overflow: hidden; }
-    .code-box.good { border-color: rgba(16, 185, 129, 0.55); }
-    .code-box.bad { border-color: rgba(239, 68, 68, 0.55); }
-    .code-head { background: var(--code-head); padding: 7px 11px; display: flex; justify-content: space-between; color: #C4B5FD; font-family: var(--font-mono); font-size: 0.72rem; }
-    .code-pre { padding: 11px; font-family: var(--font-mono); font-size: 0.79rem; color: var(--code-text); overflow-x: auto; white-space: pre; }
-    .code-out { background: rgba(16, 185, 129, 0.14); padding: 8px 11px; font-family: var(--font-mono); font-size: 0.75rem; color: #6EE7B7; }
-    .tk-kw { color: #C084FC; font-weight: 700; } .tk-ty { color: #38BDF8; } .tk-fn { color: #FDE047; } .tk-str { color: #86EFAC; } .tk-num { color: #FDBA74; } .tk-cm { color: #94A3B8; font-style: italic; } .tk-dir { color: #F472B6; }
-    .mcq-list { display: flex; flex-direction: column; gap: 8px; }
-    .mcq-opt { width: 100%; text-align: left; padding: 10px 13px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--border); font-size: 0.84rem; font-weight: 700; }
-    .mcq-opt.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-    .mcq-opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
-    .prob-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 620px) { .prob-grid { grid-template-columns: repeat(2, 1fr); } }
-    .prob-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
-    .prob-card.solved { border-color: var(--green); background: var(--green-soft); }
-    .prob-io { font-family: var(--font-mono); font-size: 0.74rem; background: var(--code-bg); color: #E2E8F0; padding: 6px 9px; border-radius: 8px; white-space: pre-wrap; }
-    .plain-ta { width: 100%; min-height: 140px; padding: 12px; border-radius: 13px; background: var(--code-bg); color: var(--code-text); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.8rem; }
-    .plain-input { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 11px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); font-size: 0.84rem; }
-    .pg-output { background: var(--code-bg); color: #E2E8F0; border-radius: 12px; padding: 11px; font-family: var(--font-mono); font-size: 0.78rem; white-space: pre-wrap; }
-    .pg-output.ok { border: 1px solid var(--green); color: #6EE7B7; }
-    .pg-output.err { border: 1px solid var(--red); color: #FCA5A5; }
-    .stat-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-tile { background: var(--surface-2); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat-val { font-size: 1.15rem; font-weight: 900; color: var(--accent); }
-    .backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(15, 12, 34, 0.56); display: flex; align-items: center; justify-content: center; padding: 12px; }
-    .sheet { width: 100%; max-width: 600px; max-height: 86vh; background: var(--surface); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
-    .sheet-head { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .sheet-body { padding: 15px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .sheet-foot { padding: 10px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
-    .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .lang-card { text-align: left; padding: 11px; border-radius: 14px; background: var(--surface-2); border: 1.5px solid var(--border); }
-    .lang-card.active { border-color: var(--accent); background: var(--accent-soft); }
-    .chat-msg { max-width: 88%; padding: 9px 12px; border-radius: 13px; font-size: 0.82rem; }
-    .chat-u { align-self: flex-end; background: var(--accent); color: #fff; font-weight: 700; }
-    .chat-a { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
-    .toast { position: fixed; left: 50%; bottom: 136px; transform: translateX(-50%); z-index: 90; background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .brand-logo {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      display: grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: 18px;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
+    }
+    .brand-text strong { display: block; font-size: 17px; letter-spacing: -0.02em; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: 11px;
+      font-size: 14px; font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.18s;
+      text-align: left;
+      width: 100%;
+    }
+    .nav-btn:hover { background: var(--primary-soft); color: var(--text); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(167, 139, 250, 0.14));
+      color: var(--text);
+      font-weight: 600;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+    }
+    .nav-btn .ico { width: 20px; text-align: center; font-size: 16px; }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary-2);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .theme-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 500;
+    }
+
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 24px 28px 90px;
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar p { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+    .pill-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 11px;
+      font-size: 13.5px; font-weight: 600;
+      transition: transform 0.12s, opacity 0.18s, background 0.18s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-2);
+      border: 1px solid var(--border);
+    }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Grid & Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; gap: 8px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0 6px; letter-spacing: -0.02em; }
+    .progress-track {
+      height: 8px; border-radius: 99px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+      transition: width 0.35s ease;
+    }
+
+    /* Weekly bar chart */
+    .chart { display: flex; align-items: flex-end; gap: 10px; height: 120px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar {
+      width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #a78bfa, #6d28d9);
+      min-height: 6px;
+      transition: height 0.3s ease;
+    }
+    .bar-col span { font-size: 11px; color: var(--text-muted); }
+
+    /* Continue / Mission / Quick list */
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .list-item strong { font-size: 13.5px; display: block; }
+    .list-item small { font-size: 12px; color: var(--text-muted); }
+
+    /* Language tabs */
+    .tabs {
+      display: inline-flex; gap: 6px; padding: 5px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 18px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 600;
+      color: var(--text-muted); transition: all 0.18s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    /* Learning Ladder */
+    .ladder-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 0 32px;
+    }
+    .ladder-wrap::before {
+      content: "";
+      position: absolute;
+      left: 31px; top: 24px; bottom: 24px;
+      width: 4px;
+      background: var(--border);
+      border-radius: 99px;
+    }
+    .ladder-node {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 18px;
+      position: relative;
+      cursor: pointer;
+    }
+    .node-circle {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 20px; font-weight: 800;
+      flex-shrink: 0; z-index: 2;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .ladder-node:hover .node-circle { transform: scale(1.06); }
+    .node-completed .node-circle {
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #fff; box-shadow: 0 0 0 5px var(--success-soft);
+    }
+    .node-current .node-circle {
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      color: #fff; box-shadow: 0 0 0 6px var(--primary-soft), 0 0 22px rgba(139, 92, 246, 0.55);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 5px var(--primary-soft), 0 0 18px rgba(139, 92, 246, 0.45); }
+      50% { box-shadow: 0 0 0 9px var(--primary-soft), 0 0 28px rgba(139, 92, 246, 0.65); }
+    }
+    .node-locked .node-circle {
+      background: var(--locked);
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+    .node-locked { cursor: not-allowed; }
+    .node-card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .ladder-node:not(.node-locked):hover .node-card {
+      background: var(--card-hover);
+      border-color: var(--primary-2);
+    }
+    .node-card h3 { font-size: 15px; font-weight: 700; }
+    .node-card p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .tag {
+      font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 99px;
+      white-space: nowrap;
+    }
+    .tag-green { background: var(--success-soft); color: #34d399; }
+    .tag-purple { background: var(--primary-soft); color: var(--primary-2); }
+    .tag-grey { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); }
+
+    /* Notice / Stage card */
+    .stage-notice {
+      background: var(--card);
+      border: 1px dashed var(--primary-2);
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+      max-width: 680px;
+      margin: 16px auto;
+    }
+    .stage-notice .big-ico { font-size: 40px; margin-bottom: 10px; }
+    .stage-notice h2 { font-size: 20px; margin-bottom: 8px; }
+    .stage-notice p { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(8, 5, 16, 0.72);
+      backdrop-filter: blur(5px);
+      display: none; place-items: center;
+      z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 640px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .modal pre {
+      background: #0b0812; color: #e9d5ff;
+      padding: 14px; border-radius: 12px;
+      overflow-x: auto; font-size: 13px; margin: 12px 0;
+      border: 1px solid var(--border);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    /* Floating CZI button */
+    .fab-czi {
+      position: fixed; right: 22px; bottom: 22px;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 13.5px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.5);
+      display: flex; align-items: center; gap: 8px;
+      z-index: 50;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: auto 0 0 0;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px;
+      justify-content: space-around;
+      z-index: 45;
+    }
+    .mobile-nav button {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; color: var(--text-muted); padding: 6px 8px; border-radius: 10px;
+    }
+    .mobile-nav button.active { color: var(--primary-2); font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 20px; right: 20px;
+      background: var(--card); border: 1px solid var(--success);
+      color: var(--text); padding: 12px 16px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600;
+      box-shadow: var(--shadow);
+      transform: translateY(-20px); opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 120;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 18px 16px 96px; }
+      .mobile-nav { display: flex; }
+      .fab-czi { bottom: 72px; right: 14px; padding: 10px 14px; font-size: 12.5px; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="top-bar">
-      <div class="brand-group">
-        <button type="button" class="brand-mark" data-action="go-home" aria-label="Catchzy Home">&lt;/&gt;</button>
-        <button type="button" class="lang-pill" data-action="open-lang">
-          <span class="lang-badge-dot" id="topLangDot" style="background:#2563EB;">C</span>
-          <span id="topLangName">C</span>
-          <span id="topLangPct" style="color:var(--accent);font-weight:900;">0%</span>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">C</div>
+        <div class="brand-text">
+          <strong>Catchzy</strong>
+          <span>Learn • Code • Debug</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button class="nav-btn active" data-view="home"><span class="ico">🏠</span> Home</button>
+        <button class="nav-btn" data-view="learn"><span class="ico">🪜</span> Learn</button>
+        <button class="nav-btn" data-view="practice"><span class="ico">📝</span> Practice <span class="nav-badge">S5</span></button>
+        <button class="nav-btn" data-view="codelab"><span class="ico">💻</span> Code Lab <span class="nav-badge">S2</span></button>
+        <button class="nav-btn" data-view="debug"><span class="ico">🐞</span> Debug <span class="nav-badge">S4</span></button>
+        <button class="nav-btn" data-view="czi"><span class="ico">✨</span> CZI AI <span class="nav-badge">S3</span></button>
+        <button class="nav-btn" data-view="leaderboard"><span class="ico">🏆</span> Leaderboard <span class="nav-badge">S7</span></button>
+        <button class="nav-btn" data-view="achievements"><span class="ico">🎖️</span> Achievements</button>
+        <button class="nav-btn" data-view="profile"><span class="ico">👤</span> Profile</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeBtn">
+          <span>Theme</span>
+          <span id="themeLabel">🌙 Dark</span>
         </button>
       </div>
-      <div class="top-right">
-        <div class="hud-pill">XP <span id="hudXp">0</span></div>
-        <button type="button" class="streak-pill" data-action="open-streak"><span id="hudStreak">1</span>d</button>
-        <button type="button" class="icon-btn" id="soundBtn" data-action="toggle-sound" aria-label="Sound">♪</button>
-        <button type="button" class="icon-btn" id="themeBtn" data-action="toggle-theme" aria-label="Theme">◐</button>
-      </div>
-    </header>
+    </aside>
 
-    <main id="view-home" class="view-stack"></main>
-    <section id="view-learn" class="view-stack hidden"></section>
-    <section id="view-practice" class="view-stack hidden"></section>
-    <section id="view-debug" class="view-stack hidden"></section>
-    <section id="view-profile" class="view-stack hidden"></section>
-    <section id="view-lesson" class="view-stack hidden"></section>
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Welcome back, Coder 👋</h1>
+          <p id="pageSub">Stage 1 active — Your C & Python progress is saved locally in this browser.</p>
+        </div>
+        <div class="pill-row">
+          <div class="stat-pill">⚡ <span id="pillXp">0</span> XP</div>
+          <div class="stat-pill">🔥 <span id="pillStreak">1</span>d Streak</div>
+          <div class="stat-pill">LV <span id="pillLevel">1</span></div>
+        </div>
+      </header>
+
+      <!-- HOME / DASHBOARD -->
+      <section class="view active" id="view-home">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Total XP</div>
+            <div class="kpi-val" id="kpiXp">0</div>
+            <div class="card-sub">Next level at <span id="kpiNextXp">100</span> XP</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Current Level</div>
+            <div class="kpi-val" id="kpiLevel">1</div>
+            <div class="progress-track"><div class="progress-fill" id="levelBar" style="width:0%"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Lessons Completed</div>
+            <div class="kpi-val"><span id="kpiDone">0</span> / 25</div>
+            <div class="progress-track"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Daily Streak</div>
+            <div class="kpi-val">🔥 <span id="kpiStreak">1</span> day</div>
+            <div class="card-sub">Daily goal: 1 lesson</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Continue Learning</div>
+                <div class="card-sub" id="continueSub">Pick up right where you left off</div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="continueBtn">Start Lesson</button>
+            </div>
+            <div class="list-stack" id="continueList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Weekly XP Activity</div>
+              <div class="card-sub">Real local data</div>
+            </div>
+            <div class="chart" id="weeklyChart"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Quick Access</div></div>
+            <div class="list-stack">
+              <button class="list-item" data-go="learn"><div><strong>Learning Ladder</strong><small>C (12) & Python (13) topics</small></div><span>→</span></button>
+              <button class="list-item" data-go="codelab"><div><strong>Code Lab</strong><small>Requires sandbox API (Stage 2)</small></div><span>→</span></button>
+              <button class="list-item" data-go="czi"><div><strong>CZI AI Assistant</strong><small>Requires secure proxy (Stage 3)</small></div><span>→</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">Daily Missions</div></div>
+            <div class="list-stack" id="missionsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recent Activity</div></div>
+            <div class="list-stack" id="activityList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEARN / LADDER -->
+      <section class="view" id="view-learn">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div class="tabs">
+            <button class="tab-btn active" data-lang="c">C Programming (12)</button>
+            <button class="tab-btn" data-lang="python">Python (13)</button>
+          </div>
+          <div class="card-sub" id="ladderStats">0 / 12 completed</div>
+        </div>
+        <div class="ladder-wrap" id="ladderWrap"></div>
+      </section>
+
+      <!-- STAGE PLACEHOLDERS (HONEST, NO FAKE FUNCTIONALITY) -->
+      <section class="view" id="view-practice">
+        <div class="stage-notice">
+          <div class="big-ico">📝</div>
+          <h2>Practice Centre — Stage 5</h2>
+          <p>Will include 120 unique C & Python questions (Theory, Code Understanding, Code Debugging) with 8 Easy, 7 Medium, and 5 Hard per category. Not simulated here.</p>
+          <button class="btn btn-secondary" data-go="learn">Go to Learning Ladder</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-codelab">
+        <div class="stage-notice">
+          <div class="big-ico">💻</div>
+          <h2>Code Lab — Stage 2</h2>
+          <p>Real C and Python execution requires a sandboxed backend (such as Judge0 or Piston API). We'll wire this up in Stage 2 instead of faking compiler output.</p>
+          <button class="btn btn-secondary" data-go="learn">Continue Learning</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-debug">
+        <div class="stage-notice">
+          <div class="big-ico">🐞</div>
+          <h2>Debugging Lab — Stage 4</h2>
+          <p>Real error detection and fix verification will connect to the execution engine (Stage 2) and CZI AI (Stage 3).</p>
+          <button class="btn btn-secondary" data-go="learn">Continue Learning</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-czi">
+        <div class="stage-notice">
+          <div class="big-ico">✨</div>
+          <h2>CZI — Catchzy Intelligence (Stage 3)</h2>
+          <p>Your intelligent coding companion. To keep API keys safe, CZI requires a backend proxy (e.g., Cloudflare Worker or Netlify Function) rather than exposing keys on GitHub Pages.</p>
+          <button class="btn btn-secondary" data-go="learn">Back to Learn</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-leaderboard">
+        <div class="stage-notice">
+          <div class="big-ico">🏆</div>
+          <h2>Global Leaderboard — Stage 7 & 8</h2>
+          <p>No fake users or fake rankings are shown. Real rankings require authentication and a database (Firebase Firestore or Supabase) added in Stages 7–8.</p>
+          <button class="btn btn-secondary" data-go="achievements">View Your Achievements</button>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="view" id="view-achievements">
+        <div class="grid-3" id="achievementsGrid"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="view" id="view-profile">
+        <div class="card" style="max-width:600px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Local Profile (Stage 1)</div>
+              <div class="card-sub">Saved in browser localStorage. Cloud auth arrives in Stage 8.</div>
+            </div>
+          </div>
+          <div style="margin:12px 0;">
+            <label style="font-size:12.5px; color:var(--text-muted); display:block; margin-bottom:6px;">Display Name</label>
+            <input id="nameInput" type="text" placeholder="Enter your name" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text); font-size:14px;" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn btn-primary" id="saveNameBtn">Save Name</button>
+            <button class="btn btn-secondary" id="exportBtn">Export Progress (JSON)</button>
+            <button class="btn btn-secondary" id="resetBtn" style="color:#f87171;">Reset Progress</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <button type="button" class="ai-fab" data-action="open-ai">Ask CZI</button>
-
-  <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-tab active" data-tab="home">Home</button>
-      <button type="button" class="nav-tab" data-tab="learn">Learn</button>
-      <button type="button" class="nav-tab" data-tab="practice">Practice</button>
-      <button type="button" class="nav-tab" data-tab="debug">Debug</button>
-      <button type="button" class="nav-tab" data-tab="profile">Profile</button>
-    </div>
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="active" data-view="home"><span>🏠</span>Home</button>
+    <button data-view="learn"><span>🪜</span>Learn</button>
+    <button data-view="codelab"><span>💻</span>Lab</button>
+    <button data-view="achievements"><span>🎖️</span>Badges</button>
+    <button data-view="profile"><span>👤</span>Profile</button>
   </nav>
 
-  <div class="backdrop hidden" id="langModal" data-action="close-modal">
-    <div class="sheet">
-      <div class="sheet-head"><strong>Switch Language (175 Topics)</strong><button type="button" data-action="close-modal">✕</button></div>
-      <div class="sheet-body"><div class="lang-grid" id="langModalGrid"></div></div>
-    </div>
-  </div>
+  <!-- Floating CZI -->
+  <button class="fab-czi" data-go="czi">✨ CZI AI</button>
 
-  <div class="backdrop hidden" id="streakModal" data-action="close-modal">
-    <div class="sheet">
-      <div class="sheet-head"><strong>Fire Streak</strong><button type="button" data-action="close-modal">✕</button></div>
-      <div class="sheet-body" id="streakModalBody"></div>
-    </div>
-  </div>
-
-  <div class="backdrop hidden" id="certModal" data-action="close-modal">
-    <div class="sheet">
-      <div class="sheet-head"><strong>Course Certificate</strong><button type="button" data-action="close-modal">✕</button></div>
-      <div class="sheet-body" style="align-items:center;">
-        <canvas id="certCanvas" width="900" height="540" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border);"></canvas>
-        <button type="button" class="btn-3d btn-accent btn-sm" id="certDlBtn">Download PNG</button>
+  <!-- Lesson Modal -->
+  <div class="modal-backdrop" id="lessonModal">
+    <div class="modal">
+      <div class="card-header">
+        <div>
+          <div class="card-sub" id="mLang">C Programming</div>
+          <h2 id="mTitle" style="font-size:20px; margin-top:2px;">Lesson Title</h2>
+        </div>
+        <span class="tag tag-purple" id="mXp">+30 XP</span>
+      </div>
+      <p id="mDesc" style="font-size:14px; color:var(--text-muted); margin-bottom:10px;"></p>
+      <pre><code id="mCode"></code></pre>
+      <div class="list-item" style="margin-top:10px;">
+        <div><strong>Mini Exercise</strong><small id="mExercise"></small></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="mClose">Close</button>
+        <button class="btn btn-success" id="mComplete">Mark Completed & Claim XP</button>
       </div>
     </div>
   </div>
 
-  <div class="backdrop hidden" id="aiModal" data-action="close-modal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <div><strong>CZI Assistant</strong><div id="aiCtx" style="font-size:0.7rem;color:var(--accent);font-weight:800;"></div></div>
-        <select class="plain-input" id="aiSkillSel" style="width:auto;min-height:32px;">
-          <option value="Beginner">Beginner</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Advanced">Advanced</option>
-        </select>
-      </div>
-      <div class="sheet-body" id="aiChat"></div>
-      <form class="sheet-foot" id="aiForm">
-        <input type="text" class="plain-input" id="aiInput" placeholder="Ask CZI a concept or paste code..." />
-        <button type="submit" class="btn-3d btn-accent btn-sm">Send</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-  <textarea id="importBuf" class="sr-only"></textarea>
+  <div class="toast" id="toast"></div>
 
   <script>
-    (function () {
-      "use strict";
-      function esc(s) {
-        return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-      }
-      var KW = new Set(["def","return","if","elif","else","for","while","in","and","or","not","True","False","None","class","import","from","struct","switch","case","const","static","public","private","new","let","var","function","async","await","SELECT","FROM","WHERE","GROUP","BY","HAVING","ORDER","JOIN","ON","INSERT","INTO","UPDATE","DELETE","IS","NULL","DESC","ASC"]);
-      var TY = new Set(["int","float","double","char","void","bool","long","String","vector"]);
-      var FN = new Set(["print","input","len","range","sum","printf","scanf","cout","cin","console","log","sort","join"]);
-      function highlightCode(raw, lang) {
-        var src = String(raw || ""), rx = /(\/\/[^\n]*|--[^\n]*|#[^\n]*(?=\n|$)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
-        var out = "", last = 0, m, isC = (lang === "c" || lang === "cpp");
-        while ((m = rx.exec(src)) !== null) {
-          if (m.index > last) out += esc(src.slice(last, m.index));
-          var tk = m[0], cls = "";
-          if (tk[0] === "#" && isC) cls = "tk-dir";
-          else if (tk.indexOf("//") === 0 || tk.indexOf("--") === 0 || tk[0] === "#") cls = "tk-cm";
-          else if (tk[0] === '"' || tk[0] === "'") cls = "tk-str";
-          else if (/^\d/.test(tk)) cls = "tk-num";
-          else if (KW.has(tk)) cls = "tk-kw";
-          else if (TY.has(tk)) cls = "tk-ty";
-          else if (FN.has(tk)) cls = "tk-fn";
-          out += cls ? '<span class="' + cls + '">' + esc(tk) + "</span>" : esc(tk);
-          last = rx.lastIndex;
+    const CURRICULUM = {
+      c: [
+        { id: 'c1', title: 'Introduction to C', xp: 25, desc: 'C is a fast, compiled procedural language used in systems programming and embedded devices.', code: '#include <stdio.h>\n\nint main() {\n    printf("Hello, Catchzy!\\n");\n    return 0;\n}', ex: 'Modify the message to print your name and college.' },
+        { id: 'c2', title: 'Variables and Data Types', xp: 30, desc: 'Store integers (int), decimals (float/double), and characters (char) in typed variables.', code: 'int age = 18;\nfloat gpa = 8.5;\nchar grade = \'A\';\nprintf("Age: %d, Grade: %c", age, grade);', ex: 'Declare two integers and print their sum.' },
+        { id: 'c3', title: 'Operators', xp: 30, desc: 'Use arithmetic (+, -, *, /, %), relational (==, <, >), and logical (&&, ||, !) operators.', code: 'int a = 10, b = 3;\nprintf("Rem: %d", a % b);', ex: 'Check if a number is even using the modulus (%) operator.' },
+        { id: 'c4', title: 'Input and Output', xp: 30, desc: 'Read user input with scanf() using & before variable names, and display output with printf().', code: 'int n;\nprintf("Enter a number: ");\nscanf("%d", &n);\nprintf("You entered: %d", n);', ex: 'Read two numbers and print their average.' },
+        { id: 'c5', title: 'Conditional Statements', xp: 35, desc: 'Make decisions in code using if, else if, else, and switch statements.', code: 'if (score >= 40) {\n    printf("Pass");\n} else {\n    printf("Fail");\n}', ex: 'Write an if-else chain to assign grades A, B, or C.' },
+        { id: 'c6', title: 'Loops', xp: 35, desc: 'Repeat blocks of code using for, while, and do-while loops.', code: 'for (int i = 1; i <= 5; i++) {\n    printf("%d ", i);\n}', ex: 'Print the multiplication table of 5.' },
+        { id: 'c7', title: 'Arrays', xp: 40, desc: 'Store multiple values of the same type in contiguous memory using zero-based indices.', code: 'int nums[3] = {10, 20, 30};\nprintf("%d", nums[1]); // 20', ex: 'Loop through a 5-element array and find the maximum.' },
+        { id: 'c8', title: 'Strings', xp: 40, desc: 'In C, strings are null-terminated char arrays ending with \\0.', code: '#include <string.h>\nchar name[] = "Catchzy";\nprintf("Len: %zu", strlen(name));', ex: 'Read a first name and print its length.' },
+        { id: 'c9', title: 'Functions', xp: 45, desc: 'Break code into reusable blocks with parameters and return values.', code: 'int add(int a, int b) {\n    return a + b;\n}', ex: 'Write a function square(int x) returning x * x.' },
+        { id: 'c10', title: 'Pointers', xp: 50, desc: 'Pointers store memory addresses. Use & for address-of and * to dereference.', code: 'int x = 42;\nint *p = &x;\nprintf("Value: %d", *p);', ex: 'Swap two integers using a function with pointers.' },
+        { id: 'c11', title: 'Structures', xp: 50, desc: 'Group related variables of different types using struct.', code: 'struct Student {\n    int id;\n    float marks;\n};', ex: 'Create a Book struct with title, pages, and price.' },
+        { id: 'c12', title: 'Advanced Practice', xp: 60, desc: 'Combine arrays, loops, functions, pointers, and structs in real mini-programs.', code: '// Student gradebook using struct array\n// Dynamic memory with malloc() / free()', ex: 'Design a menu-driven calculator using functions.' }
+      ],
+      python: [
+        { id: 'p1', title: 'Introduction', xp: 25, desc: 'Python is a readable, beginner-friendly language widely used in Data Science and AI.', code: 'print("Hello, Catchzy!")', ex: 'Print three lines introducing yourself.' },
+        { id: 'p2', title: 'Variables and Data Types', xp: 30, desc: 'Python infers types dynamically: int, float, str, and bool.', code: 'name = "Shivam"\nscore = 95\nis_active = True\nprint(type(score))', ex: 'Store your city, age, and height in three variables.' },
+        { id: 'p3', title: 'Operators', xp: 30, desc: 'Includes // for floor division, ** for exponentiation, and and/or/not.', code: 'print(10 // 3, 2 ** 4)', ex: 'Calculate the area of a circle using ** 2.' },
+        { id: 'p4', title: 'Input and Output', xp: 30, desc: 'Use input() (returns a string) and convert with int()/float() when needed.', code: 'age = int(input("Age: "))\nprint(f"Next year: {age + 1}")', ex: 'Ask for two numbers and print their sum with an f-string.' },
+        { id: 'p5', title: 'Conditional Statements', xp: 35, desc: 'Branch logic using if, elif, and else with clean indentation.', code: 'marks = 78\nif marks >= 75:\n    print("Distinction")\nelse:\n    print("Keep going")', ex: 'Check whether a number is positive, negative, or zero.' },
+        { id: 'p6', title: 'Loops', xp: 35, desc: 'Iterate over sequences or ranges with for and while loops.', code: 'for i in range(1, 6):\n    print(i * i)', ex: 'Print all even numbers from 1 to 20.' },
+        { id: 'p7', title: 'Lists', xp: 40, desc: 'Ordered, mutable collections supporting append(), slicing, and indexing.', code: 'langs = ["C", "Python"]\nlangs.append("SQL")\nprint(langs[0])', ex: 'Create a list of 5 marks and print the average.' },
+        { id: 'p8', title: 'Tuples', xp: 40, desc: 'Ordered, immutable sequences ideal for fixed data.', code: 'coords = (18.5, 73.9)\nlat, lon = coords', ex: 'Store RGB color values in a tuple and unpack them.' },
+        { id: 'p9', title: 'Dictionaries', xp: 45, desc: 'Key-value pairs for fast lookups and structured records.', code: 'user = {"name": "Coder", "xp": 120}\nprint(user["xp"])', ex: 'Build a dictionary mapping 3 subjects to marks.' },
+        { id: 'p10', title: 'Strings', xp: 40, desc: 'Strings support slicing, .lower(), .upper(), .split(), and f-strings.', code: 's = "Catchzy Platform"\nprint(s.lower().split())', ex: 'Reverse a string using slicing [::-1].' },
+        { id: 'p11', title: 'Functions', xp: 45, desc: 'Define reusable functions with def, default arguments, and return.', code: 'def greet(name="Coder"):\n    return f"Hi, {name}!"', ex: 'Write a function is_even(n) returning True or False.' },
+        { id: 'p12', title: 'Basic OOP', xp: 55, desc: 'Model real-world entities using classes, __init__, attributes, and methods.', code: 'class Learner:\n    def __init__(self, name):\n        self.name = name', ex: 'Add a gain_xp(amount) method to the Learner class.' },
+        { id: 'p13', title: 'Advanced Practice', xp: 60, desc: 'Use list comprehensions, exception handling, and file I/O together.', code: 'squares = [x*x for x in range(10) if x % 2 == 0]', ex: 'Build a simple CLI to-do tracker using a list and functions.' }
+      ]
+    };
+
+    const STORE_KEY = 'catchzy_stage1_v1';
+    const defaultState = () => ({
+      name: 'Coder',
+      theme: 'dark',
+      xp: 0,
+      completed: [],
+      streak: 1,
+      lastActive: new Date().toISOString().slice(0, 10),
+      weekly: [0, 0, 0, 0, 0, 0, 0],
+      activity: []
+    });
+
+    let state = loadState();
+    let currentLang = 'c';
+    let openLesson = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        const s = { ...defaultState(), ...JSON.parse(raw) };
+        const today = new Date().toISOString().slice(0, 10);
+        if (s.lastActive !== today) {
+          const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+          s.streak = (s.lastActive === yest) ? s.streak + 1 : 1;
+          s.lastActive = today;
         }
-        return out + esc(src.slice(last));
+        return s;
+      } catch {
+        return defaultState();
       }
+    }
+    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 
-      var LANG_META = [
-        { id:"c", name:"C Programming", short:"C", ext:"c", color:"#2563EB", topics:["Basic Syntax","Data Types","Variables","Constants","Storage Classes","Operators","Decision Making","Loops","Functions","Scope Rules","Arrays","Pointers","Strings","Structures","Unions & Bit Fields","Typedef","Input & Output","File I/O","Preprocessors","Header Files","Type Casting","Error Handling","Recursion","Variable Arguments","Dynamic Memory Management"] },
-        { id:"python", name:"Python", short:"Python", ext:"py", color:"#0284C7", topics:["Syntax & Indentation","Data Types","Variables","I/O","Type Conversion","Operators","Conditionals","Loops","break & continue","Functions","Arguments","Scope","Strings","Lists","Tuples","Sets","Dicts","Comprehensions","Lambdas","Modules","Exceptions","File I/O","Classes","Inheritance","Iterators"] },
-        { id:"cpp", name:"C++", short:"C++", ext:"cpp", color:"#4F46E5", topics:["Syntax & Namespaces","Data Types","References","constexpr","I/O Streams","Operators","Decision Making","Loops","Overloading","Default Args","std::array","nullptr","std::string","Classes","Constructors","Encapsulation","Inheritance","Polymorphism","Templates","Vectors","Maps & Sets","Exceptions","fstream","Smart Pointers","Lambdas"] },
-        { id:"java", name:"Java", short:"Java", ext:"java", color:"#EA580C", topics:["main()","Primitives","Variables","Operators","Scanner","Casting","Conditionals","Loops","Methods","Overloading","Arrays","StringBuilder","Classes","Constructors","Modifiers","Encapsulation","Inheritance","Polymorphism","Abstract Classes","Interfaces","Exceptions","ArrayList","HashMap","File I/O","Generics"] },
-        { id:"js", name:"JavaScript", short:"JS", ext:"js", color:"#CA8A04", topics:["Syntax","Types","let/const/var","== vs ===","Coercion","Conditionals","Loops","Functions","Arrow Fns","Hoisting","Closures","Arrays","Objects","Destructuring","Spread/Rest","Template Literals","Classes","DOM","Events","Validation","try/catch","JSON","Promises","async/await","Fetch & Storage"] },
-        { id:"sql", name:"SQL", short:"SQL", ext:"sql", color:"#0D9488", topics:["SELECT","Aliases","WHERE","Operators","IN/BETWEEN/LIKE","NULL","ORDER & LIMIT","Aggregates","GROUP BY","HAVING","INNER JOIN","LEFT/RIGHT JOIN","Cross JOIN","UNION","INSERT","UPDATE","DELETE","CREATE TABLE","Keys","Constraints","ALTER/DROP","Subqueries","CASE","Indexes/Views","ACID"] },
-        { id:"html", name:"HTML & CSS", short:"HTML/CSS", ext:"html", color:"#DB2777", topics:["Doc Structure","Headings & Links","Images & alt","Lists","Tables","Semantic Tags","Forms","Inputs","Media","Selectors","Specificity","Colors","Typography","Box Model","Display","Positioning","Flexbox","Grid","Media Queries","CSS Vars","Transitions","Animations","z-index","ARIA","Responsive"] }
-      ];
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
 
-      function sampleCode(langId, title) {
-        var map = {
-          c: { ex:'#include <stdio.h>\nint main(void){\n  int score=85;\n  printf("Score: %d\\n",score);\n  return 0;\n}', out:"Score: 85", bug:'int age;\nscanf("%d",age);', fix:'int age;\nscanf("%d",&age);', why:"Pass &age to scanf()." },
-          python: { ex:'scores=[75,82,91]\nprint("Total:",sum(scores))', out:"Total: 248", bug:'for i in range(1,5)\n  print(i)', fix:'for i in range(1,6):\n  print(i)', why:"Include colon and upper bound." },
-          cpp: { ex:'#include <iostream>\nint main(){int m=92;std::cout<<m<<"\\n";return 0;}', out:"92", bug:'std::cin<<x;', fix:'std::cin>>x;', why:"Use >> with cin." },
-          java: { ex:'class Main{public static void main(String[]a){System.out.println("Catchzy");}}', out:"Catchzy", bug:'if(s=="ok"){}', fix:'if("ok".equals(s)){}', why:"Use .equals() for text." },
-          js: { ex:'const nums=[10,2,5].sort((a,b)=>a-b);\nconsole.log(nums.join(", "));', out:"2, 5, 10", bug:'[10,2,5].sort();', fix:'[10,2,5].sort((a,b)=>a-b);', why:"Use numeric comparator." },
-          sql: { ex:'SELECT name, marks FROM students WHERE marks>=80 ORDER BY marks DESC;', out:"Rows >= 80", bug:'SELECT * FROM users WHERE phone=NULL;', fix:'SELECT * FROM users WHERE phone IS NULL;', why:"Use IS NULL." },
-          html: { ex:'<img src="logo.png" alt="Catchzy Logo" />', out:"Accessible image", bug:'<img src="logo.png">', fix:'<img src="logo.png" alt="Catchzy Logo" />', why:"Add alt text." }
-        };
-        return map[langId] || map.c;
-      }
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeLabel').textContent = theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+      saveState();
+    }
 
-      var COURSES = LANG_META.map(function (m) {
-        return {
-          id: m.id, name: m.name, short: m.short, ext: m.ext, color: m.color,
-          lessons: m.topics.map(function (title, i) {
-            var sc = sampleCode(m.id, title);
-            return { idx: i, title: title, analogy: title + " in " + m.name + " works best when inputs and types stay explicit.", exCode: sc.ex, output: sc.out, buggyCode: sc.bug, fixedCode: sc.fix, why: sc.why };
-          })
-        };
-      });
-
-      function makeBank(lang, topics, cat) {
-        var out = [];
-        for (var i = 0; i < 20; i++) {
-          var tp = topics[i % topics.length];
-          var diff = i < 8 ? "easy" : i < 15 ? "medium" : "hard";
-          out.push({
-            id: lang + "-" + cat + "-" + (i + 1),
-            language: lang, category: cat, topic: tp, difficulty: diff,
-            question: lang.toUpperCase() + " " + cat + " #" + (i + 1) + ": What is true about " + tp + "?",
-            options: ["Follows deterministic language rules", "Ignores syntax & types", "Only runs inside comments", "Disables all checks"],
-            answerIdx: 0,
-            explanation: tp + " in " + lang.toUpperCase() + " relies on explicit rules and edge-case checks."
-          });
-        }
-        return out;
-      }
-
-      var QUESTION_DB = LANG_META.reduce(function (acc, m) {
-        acc[m.id] = makeBank(m.id, m.topics, "theory")
-          .concat(makeBank(m.id, m.topics, "understanding"))
-          .concat(makeBank(m.id, m.topics, "debugging"));
-        return acc;
-      }, {});
-
-      var CHALLENGES = [
-        { id:"ch1", title:"Sum of Array", diff:"Easy", desc:"Read N integers and print their sum.", io:"In: 4 / 10 20 30 40\nOut: 100" },
-        { id:"ch2", title:"Reverse String", diff:"Easy", desc:"Print the reversed string.", io:"In: catchzy\nOut: yzhctac" },
-        { id:"ch3", title:"Count Vowels", diff:"Medium", desc:"Count vowels case-insensitively.", io:"In: Hello World\nOut: 3" },
-        { id:"ch4", title:"Second Largest", diff:"Medium", desc:"Find the second largest unique integer.", io:"In: 5 / 4 9 2 9 7\nOut: 7" },
-        { id:"ch5", title:"Palindrome Check", diff:"Easy", desc:"Print YES if string is a palindrome else NO.", io:"In: madam\nOut: YES" },
-        { id:"ch6", title:"Balanced Brackets", diff:"Hard", desc:"Check if brackets are balanced.", io:"In: {[]}\nOut: YES" }
-      ];
-
-      var KEY = "catchzy_full_v1";
-      var state = {
-        lang:"c", tab:"home", qCat:"all", qIdx:0, qAnswers:{},
-        xp:0, streak:1, sound:true, theme:"light",
-        done:{}, solved:{}, skill:"Beginner",
-        chat:[{ role:"assistant", text:"CZI ready. Ask about any topic, bank question, or paste code." }],
-        lessonIdx:0
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+      const titles = {
+        home: `Welcome back, ${state.name} 👋`,
+        learn: 'Learning Ladder',
+        practice: 'Practice Centre',
+        codelab: 'Code Lab',
+        debug: 'Debugging Lab',
+        czi: 'CZI — Catchzy Intelligence',
+        leaderboard: 'Leaderboard',
+        achievements: 'Achievements',
+        profile: 'Your Profile'
       };
+      document.getElementById('pageTitle').textContent = titles[viewId] || 'Catchzy';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      function load() {
-        try {
-          var raw = localStorage.getItem(KEY);
-          if (raw) state = Object.assign({}, state, JSON.parse(raw));
-        } catch (e) {}
-      }
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-      }
-      function toast(msg) {
-        var el = document.getElementById("toast");
-        el.textContent = msg; el.classList.remove("hidden");
-        clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.add("hidden"); }, 2000);
-      }
-      function course() { return COURSES.find(function (c) { return c.id === state.lang; }) || COURSES[0]; }
-      function pct(id) {
-        var n = Object.keys(state.done).filter(function (k) { return k.indexOf(id + ":") === 0 && state.done[k]; }).length;
-        return Math.round((n / 25) * 100);
-      }
-      function bankItems() {
-        var list = QUESTION_DB[state.lang] || [];
-        return state.qCat === "all" ? list : list.filter(function (q) { return q.category === state.qCat; });
-      }
+    function getLevel(xp) { return Math.floor(xp / 100) + 1; }
 
-      function render() {
-        var c = course();
-        document.documentElement.setAttribute("data-theme", state.theme);
-        document.getElementById("topLangDot").style.background = c.color;
-        document.getElementById("topLangDot").textContent = c.short.slice(0,2).toUpperCase();
-        document.getElementById("topLangName").textContent = c.short;
-        document.getElementById("topLangPct").textContent = pct(c.id) + "%";
-        document.getElementById("hudXp").textContent = state.xp;
-        document.getElementById("hudStreak").textContent = state.streak;
-        document.getElementById("soundBtn").textContent = state.sound ? "♪" : "×";
+    function getNextLesson(lang) {
+      return CURRICULUM[lang].find(l => !state.completed.includes(l.id)) || CURRICULUM[lang][CURRICULUM[lang].length - 1];
+    }
 
-        document.querySelectorAll(".nav-tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === state.tab); });
-        ["home","learn","practice","debug","profile","lesson"].forEach(function (v) {
-          document.getElementById("view-" + v).classList.toggle("hidden", state.tab !== v);
-        });
+    function renderAll() {
+      const lvl = getLevel(state.xp);
+      const lvlPct = state.xp % 100;
+      const totalLessons = CURRICULUM.c.length + CURRICULUM.python.length;
+      const done = state.completed.length;
 
-        var bank = QUESTION_DB[c.id] || [];
-        document.getElementById("view-home").innerHTML =
-          '<div class="home-hero"><div><div class="hero-title">' + esc(c.name) + '</div><div style="opacity:.92;font-size:.84rem;">175 topics · ' + bank.length + ' Q-Bank items · 6 challenges · CZI tutor</div><div class="hero-actions"><button type="button" class="btn-white" data-tab="learn">Open Roadmap</button><button type="button" class="btn-glass" data-tab="practice">Q-Bank &amp; Challenges</button></div></div><div class="hero-goal"><div class="ring-txt">' + pct(c.id) + '%</div><div><strong>Mastery</strong><div style="font-size:.78rem;">25 structured topics</div></div></div></div>' +
-          '<div class="kpi-grid"><div class="kpi-card"><div class="kpi-val">' + state.xp + '</div><div class="kpi-lbl">XP</div></div><div class="kpi-card"><div class="kpi-val">' + state.streak + 'd</div><div class="kpi-lbl">Streak</div></div><div class="kpi-card"><div class="kpi-val">' + Object.keys(state.done).length + '</div><div class="kpi-lbl">Topics Done</div></div><div class="kpi-card"><div class="kpi-val">' + Object.keys(state.solved).length + '/' + CHALLENGES.length + '</div><div class="kpi-lbl">Challenges</div></div></div>';
+      document.getElementById('pillXp').textContent = state.xp;
+      document.getElementById('pillStreak').textContent = state.streak;
+      document.getElementById('pillLevel').textContent = lvl;
+      document.getElementById('kpiXp').textContent = state.xp;
+      document.getElementById('kpiNextXp').textContent = lvl * 100;
+      document.getElementById('kpiLevel').textContent = lvl;
+      document.getElementById('levelBar').style.width = lvlPct + '%';
+      document.getElementById('kpiDone').textContent = done;
+      document.getElementById('overallBar').style.width = Math.round((done / totalLessons) * 100) + '%';
+      document.getElementById('kpiStreak').textContent = state.streak;
+      document.getElementById('nameInput').value = state.name;
 
-        document.getElementById("view-learn").innerHTML =
-          '<div class="card"><div class="section-row"><div class="section-h">' + esc(c.name) + ' Map</div><span class="badge badge-accent">' + pct(c.id) + '%</span></div><div class="umap-list">' +
-          c.lessons.map(function (ls, i) {
-            var k = c.id + ":" + i, done = !!state.done[k];
-            var locked = i > 0 && !state.done[c.id + ":" + (i - 1)] && !done;
-            return '<button type="button" class="rm-card ' + (done ? "done" : locked ? "locked" : "") + '" data-action="open-lesson" data-idx="' + i + '"><div><strong>' + (i+1) + '. ' + esc(ls.title) + '</strong></div><span class="badge">' + (done ? "Done" : locked ? "Locked" : "Start") + '</span></button>';
-          }).join("") + '</div></div>';
-
-        var ls = c.lessons[state.lessonIdx] || c.lessons[0], lk = c.id + ":" + ls.idx;
-        document.getElementById("view-lesson").innerHTML =
-          '<div class="card"><div class="section-row"><button type="button" class="btn-3d btn-sm" data-tab="learn">← Map</button><span class="badge badge-accent">#' + (ls.idx+1) + '</span></div><h2>' + esc(ls.title) + '</h2><div class="analogy-box">' + esc(ls.analogy) + '</div>' +
-          '<div class="code-box"><div class="code-head"><span>Example</span><span>' + esc(c.ext) + '</span></div><div class="code-pre">' + highlightCode(ls.exCode, c.id) + '</div><div class="code-out">' + esc(ls.output) + '</div></div>' +
-          '<div class="ba-grid"><div class="code-box bad"><div class="code-head"><span>Bug</span></div><div class="code-pre">' + highlightCode(ls.buggyCode, c.id) + '</div></div><div class="code-box good"><div class="code-head"><span>Fix</span></div><div class="code-pre">' + highlightCode(ls.fixedCode, c.id) + '</div></div></div>' +
-          '<div style="font-size:.82rem;color:var(--muted);">' + esc(ls.why) + '</div>' +
-          '<button type="button" class="btn-3d btn-green" data-action="complete-lesson" data-key="' + esc(lk) + '">' + (state.done[lk] ? "Completed" : "Mark Complete (+25 XP)") + '</button></div>';
-
-        var filtered = bankItems();
-        var q = filtered[state.qIdx % Math.max(filtered.length, 1)];
-        var picked = q ? state.qAnswers[q.id] : undefined;
-        var qHtml = q ? (
-          '<div class="card"><div class="section-row"><strong>MCQ Q-Bank (' + (state.qIdx + 1) + '/' + filtered.length + ')</strong><span class="badge badge-accent">' + esc(q.topic) + '</span></div>' +
-          '<div style="font-weight:800;font-size:.9rem;">' + esc(q.question) + '</div>' +
-          '<div class="mcq-list">' + q.options.map(function (opt, idx) {
-            var cls = picked === undefined ? "" : idx === q.answerIdx ? "ok" : idx === picked ? "bad" : "";
-            return '<button type="button" class="mcq-opt ' + cls + '" data-action="pick-mcq" data-qid="' + esc(q.id) + '" data-idx="' + idx + '" data-ans="' + q.answerIdx + '">' + esc(opt) + '</button>';
-          }).join("") + '</div>' +
-          (picked !== undefined ? '<div class="analogy-box">' + esc(q.explanation) + '</div>' : '') +
-          '<div class="section-row"><button type="button" class="btn-3d btn-sm" data-action="prev-mcq">Prev</button><button type="button" class="btn-3d btn-sm btn-accent" data-action="next-mcq">Next</button></div></div>'
-        ) : "";
-
-        document.getElementById("view-practice").innerHTML =
-          '<div class="card"><div class="section-row"><div class="section-h">Q-Bank Filter</div><div class="filter-row">' +
-          ["all","theory","understanding","debugging"].map(function (cat) {
-            return '<button type="button" class="chip ' + (state.qCat === cat ? "active" : "") + '" data-action="q-cat" data-cat="' + cat + '">' + cat + '</button>';
-          }).join("") + '</div></div></div>' + qHtml +
-          '<div class="card"><div class="section-h">HackerRank-Style Challenges</div><div class="prob-grid">' +
-          CHALLENGES.map(function (ch) {
-            var s = !!state.solved[ch.id];
-            return '<div class="prob-card ' + (s ? "solved" : "") + '"><div class="section-row"><strong>' + esc(ch.title) + '</strong><span class="badge ' + (s ? "badge-green" : "badge-accent") + '">' + (s ? "Solved" : ch.diff) + '</span></div><div style="font-size:.8rem;">' + esc(ch.desc) + '</div><div class="prob-io">' + esc(ch.io) + '</div><button type="button" class="btn-3d btn-sm btn-accent" data-action="solve-ch" data-id="' + esc(ch.id) + '">' + (s ? "Practice (+10 XP)" : "Mark Solved (+40 XP)") + '</button></div>';
-          }).join("") + '</div></div>';
-
-        document.getElementById("view-debug").innerHTML =
-          '<div class="card"><div class="section-h">Smart Paste Debugger</div><textarea id="dbgIn" class="plain-ta" placeholder="Paste C, Python, JS, or SQL code..."></textarea><button type="button" class="btn-3d btn-accent" data-action="run-dbg">Analyze</button><div id="dbgOut" class="pg-output">Ready.</div></div>';
-
-        document.getElementById("view-profile").innerHTML =
-          '<div class="card"><div class="section-h">Profile &amp; Backup</div><div class="stat-3"><div class="stat-tile"><div class="stat-val">' + state.xp + '</div><div>XP</div></div><div class="stat-tile"><div class="stat-val">' + state.streak + '</div><div>Streak</div></div><div class="stat-tile"><div class="stat-val">' + Object.keys(state.done).length + '</div><div>Done</div></div></div>' +
-          '<div class="section-row"><button type="button" class="btn-3d btn-accent" data-action="open-cert">Certificate</button><button type="button" class="btn-3d" data-action="export-json">Export JSON</button><button type="button" class="btn-3d" data-action="reset">Reset</button></div></div>';
+      if (document.getElementById('view-home').classList.contains('active')) {
+        document.getElementById('pageTitle').textContent = `Welcome back, ${state.name} 👋`;
       }
 
-      function drawCert() {
-        var cv = document.getElementById("certCanvas"), ctx = cv.getContext("2d"), c = course();
-        ctx.fillStyle = "#15122B"; ctx.fillRect(0,0,900,540);
-        ctx.strokeStyle = "#8B6BFF"; ctx.lineWidth = 8; ctx.strokeRect(24,24,852,492);
-        ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 44px sans-serif"; ctx.fillText("Catchzy Completion", 70, 140);
-        ctx.fillStyle = "#C4B5FD"; ctx.font = "28px sans-serif"; ctx.fillText("Track: " + c.name + " (" + pct(c.id) + "%)", 70, 230);
-        ctx.fillText("Total XP: " + state.xp + "  |  Streak: " + state.streak + " days", 70, 290);
+      // Continue Learning
+      const nextC = getNextLesson('c');
+      const nextP = getNextLesson('python');
+      document.getElementById('continueList').innerHTML = `
+        <div class="list-item">
+          <div><strong>C • ${nextC.title}</strong><small>+${nextC.xp} XP • ${state.completed.includes(nextC.id) ? 'All C topics completed!' : 'Next unlocked lesson'}</small></div>
+          <button class="btn btn-secondary btn-sm" onclick="openModal('c','${nextC.id}')">Open</button>
+        </div>
+        <div class="list-item">
+          <div><strong>Python • ${nextP.title}</strong><small>+${nextP.xp} XP • ${state.completed.includes(nextP.id) ? 'All Python topics completed!' : 'Next unlocked lesson'}</small></div>
+          <button class="btn btn-secondary btn-sm" onclick="openModal('python','${nextP.id}')">Open</button>
+        </div>
+      `;
+
+      // Weekly Chart
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const maxW = Math.max(40, ...state.weekly);
+      document.getElementById('weeklyChart').innerHTML = state.weekly.map((val, i) => `
+        <div class="bar-col">
+          <div class="bar" title="${val} XP" style="height:${Math.max(8, Math.round((val / maxW) * 90))}%"></div>
+          <span>${days[i]}</span>
+        </div>
+      `).join('');
+
+      // Missions
+      const cDone = CURRICULUM.c.filter(x => state.completed.includes(x.id)).length;
+      const pDone = CURRICULUM.python.filter(x => state.completed.includes(x.id)).length;
+      document.getElementById('missionsList').innerHTML = `
+        <div class="list-item"><div><strong>Complete 1 lesson</strong><small>${done >= 1 ? 'Completed ✅' : '0 / 1'}</small></div><span class="tag ${done >= 1 ? 'tag-green' : 'tag-grey'}">${done >= 1 ? 'Done' : '+XP'}</span></div>
+        <div class="list-item"><div><strong>Finish 3 C topics</strong><small>${Math.min(cDone,3)} / 3</small></div><span class="tag ${cDone >= 3 ? 'tag-green' : 'tag-grey'}">${cDone >= 3 ? 'Done' : 'Active'}</span></div>
+        <div class="list-item"><div><strong>Finish 3 Python topics</strong><small>${Math.min(pDone,3)} / 3</small></div><span class="tag ${pDone >= 3 ? 'tag-green' : 'tag-grey'}">${pDone >= 3 ? 'Done' : 'Active'}</span></div>
+      `;
+
+      // Recent Activity
+      document.getElementById('activityList').innerHTML = state.activity.length
+        ? state.activity.slice(0, 4).map(a => `<div class="list-item"><div><strong>${a.text}</strong><small>${a.time}</small></div><span class="tag tag-purple">+${a.xp}</span></div>`).join('')
+        : '<div class="list-item"><div><strong>No activity yet</strong><small>Complete your first lesson to track progress.</small></div></div>';
+
+      // Ladder
+      renderLadder();
+
+      // Achievements
+      const badges = [
+        { ico: '🌱', name: 'First Lesson', desc: 'Complete 1 lesson in C or Python', ok: done >= 1 },
+        { ico: '🔥', name: 'Getting Warm', desc: 'Reach 100 XP', ok: state.xp >= 100 },
+        { ico: '📘', name: 'C Explorer', desc: 'Complete 5 C topics', ok: cDone >= 5 },
+        { ico: '🐍', name: 'Python Explorer', desc: 'Complete 5 Python topics', ok: pDone >= 5 },
+        { ico: '🔟', name: '10 Lessons Completed', desc: 'Finish 10 total lessons', ok: done >= 10 },
+        { ico: '👑', name: 'Stage 1 Master', desc: 'Complete all 25 lessons', ok: done >= totalLessons }
+      ];
+      document.getElementById('achievementsGrid').innerHTML = badges.map(b => `
+        <div class="card" style="opacity:${b.ok ? 1 : 0.6}">
+          <div style="font-size:28px; margin-bottom:8px;">${b.ico}</div>
+          <div class="card-title">${b.name}</div>
+          <div class="card-sub" style="margin:4px 0 10px;">${b.desc}</div>
+          <span class="tag ${b.ok ? 'tag-green' : 'tag-grey'}">${b.ok ? 'Unlocked' : 'Locked'}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderLadder() {
+      const list = CURRICULUM[currentLang];
+      const doneCount = list.filter(l => state.completed.includes(l.id)).length;
+      document.getElementById('ladderStats').textContent = `${doneCount} / ${list.length} completed`;
+
+      let foundCurrent = false;
+      document.getElementById('ladderWrap').innerHTML = list.map((lesson, idx) => {
+        const isDone = state.completed.includes(lesson.id);
+        let status = 'locked';
+        if (isDone) status = 'completed';
+        else if (!foundCurrent) { status = 'current'; foundCurrent = true; }
+
+        const icon = status === 'completed' ? '✓' : status === 'locked' ? '🔒' : idx + 1;
+        const badge = status === 'completed'
+          ? '<span class="tag tag-green">Completed</span>'
+          : status === 'current'
+            ? `<span class="tag tag-purple">+${lesson.xp} XP</span>`
+            : '<span class="tag tag-grey">Locked</span>';
+
+        return `
+          <div class="ladder-node node-${status}" onclick="handleNodeClick('${currentLang}','${lesson.id}','${status}')">
+            <div class="node-circle">${icon}</div>
+            <div class="node-card">
+              <div>
+                <h3>${idx + 1}. ${lesson.title}</h3>
+                <p>${status === 'locked' ? 'Complete the previous level to unlock.' : lesson.desc}</p>
+              </div>
+              ${badge}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.handleNodeClick = (lang, id, status) => {
+      if (status === 'locked') {
+        showToast('🔒 Complete the previous lesson first!');
+        return;
       }
+      openModal(lang, id);
+    };
 
-      function renderChat() {
-        document.getElementById("aiCtx").textContent = course().name + " · " + state.skill;
-        document.getElementById("aiChat").innerHTML = state.chat.map(function (m) {
-          return '<div class="chat-msg ' + (m.role === "user" ? "chat-u" : "chat-a") + '">' + esc(m.text) + '</div>';
-        }).join("");
+    window.openModal = (lang, id) => {
+      const lesson = CURRICULUM[lang].find(l => l.id === id);
+      if (!lesson) return;
+      openLesson = { lang, lesson };
+      document.getElementById('mLang').textContent = lang === 'c' ? 'C Programming' : 'Python';
+      document.getElementById('mTitle').textContent = lesson.title;
+      document.getElementById('mXp').textContent = `+${lesson.xp} XP`;
+      document.getElementById('mDesc').textContent = lesson.desc;
+      document.getElementById('mCode').textContent = lesson.code;
+      document.getElementById('mExercise').textContent = lesson.ex;
+
+      const btn = document.getElementById('mComplete');
+      const already = state.completed.includes(lesson.id);
+      btn.textContent = already ? 'Already Completed ✓' : `Mark Completed (+${lesson.xp} XP)`;
+      btn.disabled = already;
+      btn.style.opacity = already ? 0.65 : 1;
+
+      document.getElementById('lessonModal').classList.add('open');
+    };
+
+    document.getElementById('mClose').onclick = () => document.getElementById('lessonModal').classList.remove('open');
+    document.getElementById('mComplete').onclick = () => {
+      if (!openLesson) return;
+      const { lang, lesson } = openLesson;
+      if (state.completed.includes(lesson.id)) return;
+      state.completed.push(lesson.id);
+      state.xp += lesson.xp;
+      const dayIdx = (new Date().getDay() + 6) % 7;
+      state.weekly[dayIdx] = (state.weekly[dayIdx] || 0) + lesson.xp;
+      state.activity.unshift({ text: `Completed ${lang.toUpperCase()}: ${lesson.title}`, xp: lesson.xp, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      saveState();
+      renderAll();
+      document.getElementById('lessonModal').classList.remove('open');
+      showToast(`🎉 +${lesson.xp} XP earned! Next level unlocked.`);
+    };
+
+    // Nav & controls
+    document.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => switchView(btn.dataset.view));
+    document.querySelectorAll('[data-go]').forEach(btn => btn.onclick = () => switchView(btn.dataset.go));
+    document.getElementById('continueBtn').onclick = () => { switchView('learn'); };
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        currentLang = btn.dataset.lang;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderLadder();
+      };
+    });
+    document.getElementById('themeBtn').onclick = () => setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    document.getElementById('saveNameBtn').onclick = () => {
+      const val = document.getElementById('nameInput').value.trim();
+      if (!val) return;
+      state.name = val;
+      saveState();
+      renderAll();
+      showToast('Profile name saved!');
+    };
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'catchzy-progress.json';
+      a.click();
+    };
+    document.getElementById('resetBtn').onclick = () => {
+      if (confirm('Reset all local Catchzy progress?')) {
+        state = defaultState();
+        saveState();
+        renderAll();
+        showToast('Progress reset.');
       }
+    };
 
-      document.addEventListener("click", function (e) {
-        var tab = e.target.closest("[data-tab]");
-        if (tab) { state.tab = tab.getAttribute("data-tab"); save(); render(); return; }
-        var actEl = e.target.closest("[data-action]");
-        if (!actEl) { if (e.target.classList.contains("backdrop")) e.target.classList.add("hidden"); return; }
-        var act = actEl.getAttribute("data-action");
-        if (act === "go-home") { state.tab = "home"; render(); }
-        else if (act === "open-lang") {
-          document.getElementById("langModalGrid").innerHTML = COURSES.map(function (c) {
-            return '<button type="button" class="lang-card ' + (c.id === state.lang ? "active" : "") + '" data-action="pick-lang" data-lang="' + c.id + '"><strong>' + esc(c.name) + '</strong><div style="font-size:.72rem;color:var(--muted);">' + pct(c.id) + '%</div></button>';
-          }).join("");
-          document.getElementById("langModal").classList.remove("hidden");
-        }
-        else if (act === "pick-lang") { state.lang = actEl.getAttribute("data-lang"); state.qIdx = 0; document.getElementById("langModal").classList.add("hidden"); save(); render(); toast("Language switched"); }
-        else if (act === "close-modal") { ["langModal","streakModal","aiModal","certModal"].forEach(function (id) { document.getElementById(id).classList.add("hidden"); }); }
-        else if (act === "toggle-theme") { state.theme = state.theme === "dark" ? "light" : "dark"; save(); render(); }
-        else if (act === "toggle-sound") { state.sound = !state.sound; save(); render(); toast(state.sound ? "Sound on" : "Sound off"); }
-        else if (act === "open-streak") { document.getElementById("streakModalBody").innerHTML = '<div style="text-align:center;font-size:1.6rem;font-weight:900;color:var(--amber);">' + state.streak + ' Day Streak</div>'; document.getElementById("streakModal").classList.remove("hidden"); }
-        else if (act === "open-ai") { renderChat(); document.getElementById("aiModal").classList.remove("hidden"); }
-        else if (act === "open-lesson") { state.lessonIdx = Number(actEl.getAttribute("data-idx") || 0); state.tab = "lesson"; render(); }
-        else if (act === "complete-lesson") { var k = actEl.getAttribute("data-key"); if (!state.done[k]) { state.done[k] = true; state.xp += 25; save(); toast("+25 XP"); } render(); }
-        else if (act === "q-cat") { state.qCat = actEl.getAttribute("data-cat"); state.qIdx = 0; save(); render(); }
-        else if (act === "pick-mcq") {
-          var qid = actEl.getAttribute("data-qid"), idx = Number(actEl.getAttribute("data-idx")), ans = Number(actEl.getAttribute("data-ans"));
-          if (state.qAnswers[qid] === undefined) state.xp += idx === ans ? 15 : 5;
-          state.qAnswers[qid] = idx; save(); render();
-        }
-        else if (act === "prev-mcq") { var len = bankItems().length || 1; state.qIdx = (state.qIdx - 1 + len) % len; render(); }
-        else if (act === "next-mcq") { var len2 = bankItems().length || 1; state.qIdx = (state.qIdx + 1) % len2; render(); }
-        else if (act === "solve-ch") { var id = actEl.getAttribute("data-id"), first = !state.solved[id]; state.solved[id] = true; state.xp += first ? 40 : 10; save(); render(); toast(first ? "+40 XP" : "+10 XP"); }
-        else if (act === "run-dbg") {
-          var v = (document.getElementById("dbgIn").value || "").trim(), out = document.getElementById("dbgOut");
-          if (!v) { out.className = "pg-output err"; out.textContent = "Paste code first."; return; }
-          var notes = [];
-          if (/scanf\s*\([^,&)]+\)/.test(v)) notes.push("Pass &variable to scanf().");
-          if (/=\s*NULL\b/.test(v)) notes.push("Use IS NULL in SQL.");
-          if (/\.sort\(\)/.test(v)) notes.push("Use (a,b)=>a-b in JS numeric sort.");
-          out.className = "pg-output ok";
-          out.textContent = notes.length ? notes.join("\n") : "No common pattern issues found.";
-        }
-        else if (act === "open-cert") { drawCert(); document.getElementById("certModal").classList.remove("hidden"); }
-        else if (act === "export-json") {
-          var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "catchzy-backup.json"; a.click();
-          toast("Backup downloaded");
-        }
-        else if (act === "reset") { state.xp = 0; state.done = {}; state.solved = {}; state.qAnswers = {}; save(); render(); toast("Reset complete"); }
-      });
-
-      document.getElementById("certDlBtn").addEventListener("click", function () {
-        var a = document.createElement("a"); a.href = document.getElementById("certCanvas").toDataURL("image/png"); a.download = "catchzy-certificate.png"; a.click();
-      });
-      document.getElementById("aiForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var inp = document.getElementById("aiInput"), q = (inp.value || "").trim();
-        if (!q) return;
-        state.chat.push({ role:"user", text:q });
-        state.chat.push({ role:"assistant", text:"In " + course().name + " (" + state.skill + "): check types, boundaries, and expected output first." });
-        inp.value = ""; save(); renderChat();
-      });
-      document.getElementById("aiSkillSel").addEventListener("change", function () { state.skill = this.value; save(); renderChat(); });
-
-      load();
-      render();
-    })();
+    // Init
+    setTheme(state.theme);
+    renderAll();
   </script>
 </body>
 </html>
